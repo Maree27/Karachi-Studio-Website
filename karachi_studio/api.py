@@ -158,7 +158,17 @@ def place_order(items=None, customer=None, payment_method=None):
 	if payment_method not in allowed:
 		payment_method = allowed[0] if allowed else "Cash on Delivery"
 
-	frappe.flags.ignore_permissions = True
+	# ERPNext checks read access on Items, Customers etc. while building the order,
+	# which a website visitor (Guest) does not have: build it as Administrator.
+	user = frappe.session.user
+	frappe.set_user("Administrator")
+	try:
+		return _create_order(lines, subtotal, customer, phone, payment_method, s)
+	finally:
+		frappe.set_user(user)
+
+
+def _create_order(lines, subtotal, customer, phone, payment_method, s):
 	company = shop.get_company()
 	cust = _get_or_create_customer(customer, phone)
 	address = _create_address(cust, customer, phone)
