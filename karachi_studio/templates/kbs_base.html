@@ -22,9 +22,5 @@
 
 {%- block footer -%}
 {% include "karachi_studio/templates/includes/kbs_footer.html" %}
-{%- endblock -%}
-
-{%- block script -%}
-{{ super() }}
-<script src="{{ asset_url('js/kbs.js') }}"></script>
+<script src="{{ asset_url('js/kbs.js') }}" defer></script>
 {%- endblock -%}
