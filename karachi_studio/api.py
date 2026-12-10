@@ -206,6 +206,7 @@ def place_order(items=None, customer=None, payment_method=None):
 			"taxes",
 			dict(charge_type="Actual", account_head=s.shipping_account, description="Delivery charges", tax_amount=shipping),
 		)
+	so.flags.ignore_permissions = True
 	so.insert(ignore_permissions=True)
 	if cint(s.submit_orders):
 		so.submit()
