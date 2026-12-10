@@ -355,6 +355,7 @@ body a:hover { color: var(--kbs-primary); text-decoration: none; }
 	.kbs-hero { height: 460px; }
 	.kbs-slide-content { padding: 0 25px; }
 	.kbs-hero-title { font-size: 44px; }
+	.kbs-slider-arrow { display: none; }
 	.kbs-hero-kicker { font: 600 16px var(--kbs-font); letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px; color: #fff; }
 .kbs-hero-sub { font-size: 15px; }
 	.kbs-banners { grid-template-columns: 1fr; }
