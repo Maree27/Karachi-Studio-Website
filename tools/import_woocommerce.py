@@ -214,7 +214,11 @@ def pick_src(img):
 
 def upload_file(doctype, docname, src, fname=None):
     fname = fname or os.path.basename(urllib.parse.urlparse(src).path)
-    r = requests.get(src, timeout=120)
+    try:
+        r = requests.get(src, timeout=120)
+    except requests.RequestException as e:
+        log("  image failed", e, src)
+        return None
     if r.status_code != 200:
         log("  image failed", r.status_code, src)
         return None
@@ -236,7 +240,11 @@ def upload_images(item_code, images):
         if fname in attached:
             urls.append(attached[fname])
             continue
-        r = requests.get(src, timeout=120)
+        try:
+            r = requests.get(src, timeout=120)
+        except requests.RequestException as e:
+            log("  image failed", e, src)
+            continue
         if r.status_code != 200:
             log("  image failed", r.status_code, src)
             continue
