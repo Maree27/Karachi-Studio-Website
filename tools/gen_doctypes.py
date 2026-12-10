@@ -46,6 +46,7 @@ doctype("Storefront Home Banner", [
     f("item_group", "Link", "Category", options="Item Group", reqd=1, in_list_view=1),
     f("label", "Data", "Label", in_list_view=1, description="Defaults to the category name"),
     f("image", "Attach Image", "Image", in_list_view=1, description="Defaults to the category image"),
+    f("hide_caption", "Check", "Hide Name And Count", description="Tick when the picture already shows the title"),
 ], table=True)
 
 doctype("Storefront Brand Tile", [

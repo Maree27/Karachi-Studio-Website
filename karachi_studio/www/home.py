@@ -22,7 +22,7 @@ def get_context(context):
 	for b in s.home_banners or []:
 		c = cats.get(b.item_group)
 		if c:
-			banners.append(dict(cat=c, image=b.image or c.kbs_image, label=b.label or c.name, count=counts.get(c.name, 0)))
+			banners.append(dict(cat=c, image=b.image or c.kbs_image, label=b.label or c.name, count=counts.get(c.name, 0), hide_caption=b.hide_caption))
 	context.banners = banners
 
 	tiles = []

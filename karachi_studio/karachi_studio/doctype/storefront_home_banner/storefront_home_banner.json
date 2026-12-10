@@ -15,7 +15,8 @@
  "field_order": [
   "item_group",
   "label",
-  "image"
+  "image",
+  "hide_caption"
  ],
  "fields": [
   {
@@ -39,6 +40,12 @@
    "label": "Image",
    "in_list_view": 1,
    "description": "Defaults to the category image"
+  },
+  {
+   "fieldname": "hide_caption",
+   "fieldtype": "Check",
+   "label": "Hide Name And Count",
+   "description": "Tick when the picture already shows the title"
   }
  ],
  "links": [],

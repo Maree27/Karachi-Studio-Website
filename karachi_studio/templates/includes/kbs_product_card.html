@@ -40,12 +40,14 @@
 </div>
 {%- endmacro -%}
 
-{%- macro category_tile(c, image, count=None, label=None) -%}
+{%- macro category_tile(c, image, count=None, label=None, hide_caption=False) -%}
 <a class="kbs-cat-tile" href="{{ c.url }}">
 	{%- if image -%}<img src="{{ image }}" alt="{{ label or c.name }}" loading="lazy">{%- else -%}<span class="kbs-cat-noimg"></span>{%- endif -%}
+	{%- if not hide_caption -%}
 	<span class="kbs-cat-caption">
 		<span class="kbs-cat-name">{{ label or c.name }}</span>
 		{%- if count is not none -%}<span class="kbs-cat-count">{{ count }} product{{ "" if count == 1 else "s" }}</span>{%- endif -%}
 	</span>
+	{%- endif -%}
 </a>
 {%- endmacro -%}
