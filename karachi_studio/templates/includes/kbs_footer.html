@@ -1,0 +1,32 @@
+{%- set s = kbs.settings if kbs else None -%}
+<footer class="kbs-footer">
+	<div class="kbs-footer-inner">
+		<div class="kbs-footer-col kbs-footer-about">
+			<a href="/" class="kbs-footer-logo">
+				{%- if s and s.logo -%}<img src="{{ s.logo }}" alt="{{ s.site_name }}">{%- else -%}<span class="kbs-logo-text">{{ s.site_name if s else "Karachi Brand Studio" }}</span>{%- endif -%}
+			</a>
+			{%- if s and s.tagline -%}<p class="kbs-footer-tagline">{{ s.tagline }}</p>{%- endif -%}
+			<ul class="kbs-contact-list">
+				{%- if s and s.address -%}<li><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20z"/></svg>{{ s.address }}</li>{%- endif -%}
+				{%- if s and s.phone -%}<li><svg viewBox="0 0 24 24" width="15" height="15"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Phone: <a href="tel:{{ s.phone | replace(' ', '') }}">{{ s.phone }}</a></li>{%- endif -%}
+				{%- if s and s.email -%}<li><svg viewBox="0 0 24 24" width="15" height="15"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Email: <a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
+			</ul>
+		</div>
+		<div class="kbs-footer-col kbs-footer-find">
+			<h4 class="kbs-footer-title kbs-footer-title-lg">Find Us</h4>
+			{%- if s and s.map_embed -%}
+			<div class="kbs-map"><iframe src="{{ s.map_embed }}" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+			{%- endif -%}
+		</div>
+		<div class="kbs-footer-col">
+			<h4 class="kbs-footer-title">Useful Links</h4>
+			<ul class="kbs-footer-links">
+				<li><a href="/">Home</a></li>
+				<li><a href="/shop">Shop</a></li>
+				<li><a href="/checkout">Checkout</a></li>
+				<li><a href="/customer-service">Customer Service</a></li>
+			</ul>
+		</div>
+	</div>
+	<div class="kbs-copyright">{{ (s.copyright if s else None) or "All Rights Reserved @ Karachi Brand Studio" }}</div>
+</footer>

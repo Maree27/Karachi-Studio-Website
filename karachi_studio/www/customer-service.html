@@ -1,0 +1,28 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="kbs-container kbs-content-page kbs-cs">
+	<nav class="kbs-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">»</span><strong>Customer Service</strong></nav>
+	<div class="kbs-cs-grid">
+		<section>
+			<h2 class="kbs-cs-title">Information about us</h2>
+			<ul class="kbs-contact-list kbs-contact-list-lg">
+				{%- if s.address -%}<li><b>Address:</b> {{ s.address }}</li>{%- endif -%}
+				{%- if s.phone -%}<li><b>Phone:</b> <a href="tel:{{ s.phone | replace(' ', '') }}">{{ s.phone }}</a></li>{%- endif -%}
+				{%- if s.email -%}<li><b>Email:</b> <a href="mailto:{{ s.email }}">{{ s.email }}</a></li>{%- endif -%}
+				{%- if s.whatsapp -%}<li><b>WhatsApp:</b> <a href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener">Chat with us</a></li>{%- endif -%}
+			</ul>
+		</section>
+		<section>
+			<h2 class="kbs-cs-title">Contact us for any questions</h2>
+			<form class="kbs-contact-form" data-kbs-contact novalidate>
+				<div class="kbs-field"><input name="name" placeholder="Your name" required aria-label="Your name"></div>
+				<div class="kbs-field"><input name="email" type="email" placeholder="Your email" required aria-label="Your email"></div>
+				<div class="kbs-field"><input name="subject" placeholder="Subject" aria-label="Subject"></div>
+				<div class="kbs-field"><textarea name="message" rows="5" placeholder="Your message (optional)" aria-label="Your message"></textarea></div>
+				<button class="kbs-btn" type="submit">Send</button>
+				<p class="kbs-form-msg" data-kbs-contact-msg></p>
+			</form>
+		</section>
+	</div>
+</div>
+{% endblock %}

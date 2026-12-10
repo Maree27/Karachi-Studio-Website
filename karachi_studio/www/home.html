@@ -1,0 +1,74 @@
+{% extends "templates/web.html" %}
+{% from "karachi_studio/templates/includes/kbs_product_card.html" import product_card, product_grid, category_tile %}
+
+{% block page_content %}
+{%- if slides -%}
+<section class="kbs-hero" data-kbs-slider>
+	{%- for sl in slides -%}
+	<div class="kbs-slide{% if loop.first %} is-active{% endif %}" style="background-image:url('{{ sl.image }}')">
+		<div class="kbs-slide-content">
+			{%- if sl.kicker -%}<p class="kbs-hero-kicker">{{ sl.kicker }}</p>{%- endif -%}
+			{%- if sl.heading -%}<h1 class="kbs-hero-title">{{ sl.heading }}</h1>{%- endif -%}
+			{%- if sl.subheading -%}<p class="kbs-hero-sub">{{ sl.subheading }}</p>{%- endif -%}
+			{%- if sl.button_label -%}<a class="kbs-btn kbs-btn-accent kbs-btn-lg" href="{{ sl.button_link or '/shop' }}">{{ sl.button_label }}</a>{%- endif -%}
+		</div>
+	</div>
+	{%- endfor -%}
+	{%- if slides|length > 1 -%}
+	<button class="kbs-slider-arrow prev" type="button" aria-label="Previous slide" data-kbs-prev><svg viewBox="0 0 12 24" width="12" height="24"><path d="M11 1 1 12l10 11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+	<button class="kbs-slider-arrow next" type="button" aria-label="Next slide" data-kbs-next><svg viewBox="0 0 12 24" width="12" height="24"><path d="m1 1 10 11L1 23" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+	<div class="kbs-slider-dots">{% for sl in slides %}<button type="button" aria-label="Slide {{ loop.index }}" data-kbs-dot="{{ loop.index0 }}"{% if loop.first %} class="is-active"{% endif %}></button>{% endfor %}</div>
+	{%- endif -%}
+</section>
+{%- endif -%}
+
+{%- if banners -%}
+<section class="kbs-banners">
+	{%- for b in banners -%}
+	{{ category_tile(b.cat, b.image, b.count, b.label) }}
+	{%- if loop.index == 2 and banners|length > 2 -%}<div class="kbs-banner-divider">{{ settings.banner_strip_text or "" }}</div>{%- endif -%}
+	{%- endfor -%}
+</section>
+{%- endif -%}
+
+{%- if settings.app_strip_text or settings.app_title -%}
+<section class="kbs-app-banner">
+	{%- if settings.app_strip_text -%}<div class="kbs-app-strip">{{ settings.app_strip_text }}</div>{%- endif -%}
+	<div class="kbs-app-body"{% if settings.app_image %} style="background-image:url('{{ settings.app_image }}')"{% endif %}>
+		{%- if settings.app_title -%}<p class="kbs-app-title">{{ settings.app_title }}</p>{%- endif -%}
+		{%- if settings.app_text -%}<p class="kbs-app-text">{{ settings.app_text }}</p>{%- endif -%}
+		{%- if settings.app_link -%}<a class="kbs-btn kbs-btn-lg" href="{{ settings.app_link }}" target="_blank" rel="noopener">Download Now</a>{%- endif -%}
+	</div>
+</section>
+{%- endif -%}
+
+{%- if new_arrivals -%}
+<section class="kbs-section">
+	<h2 class="kbs-section-title">{{ settings.new_arrivals_title or "New Arrivals" }}</h2>
+	{{ product_grid(new_arrivals, 4) }}
+	<div class="kbs-center"><a class="kbs-btn kbs-btn-outline" href="/shop">View all products</a></div>
+</section>
+{%- endif -%}
+
+{%- if brand_tiles or featured -%}
+<section class="kbs-section kbs-brands">
+	<h2 class="kbs-section-title">{{ settings.brands_title or "Shop By Our Best Selling Brands" }}</h2>
+	<div class="kbs-brands-layout">
+		{%- if brand_tiles -%}
+		<aside class="kbs-brand-list">
+			<h3>Best Selling Products</h3>
+			{%- for t in brand_tiles -%}
+			<a class="kbs-brand-row" href="{{ t.cat.url }}">
+				{%- if t.image -%}<img src="{{ t.image }}" alt="{{ t.label }}" loading="lazy">{%- endif -%}
+				<span>{{ t.label }}</span>
+			</a>
+			{%- endfor -%}
+		</aside>
+		{%- endif -%}
+		{%- if featured -%}
+		<div class="kbs-grid kbs-grid-3 kbs-grid-bordered">{% for p in featured %}{{ product_card(p) }}{% endfor %}</div>
+		{%- endif -%}
+	</div>
+</section>
+{%- endif -%}
+{% endblock %}

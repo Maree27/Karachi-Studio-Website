@@ -1,0 +1,452 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "Storefront Settings",
+ "module": "Karachi Studio",
+ "engine": "InnoDB",
+ "custom": 0,
+ "issingle": 1,
+ "istable": 0,
+ "editable_grid": 0,
+ "field_order": [
+  "branding_tab",
+  "logo",
+  "site_name",
+  "tagline",
+  "cb1",
+  "primary_color",
+  "accent_color",
+  "announcement",
+  "menu_tab",
+  "menu",
+  "home_tab",
+  "hero_slides",
+  "home_banners",
+  "banner_strip_text",
+  "app_section",
+  "app_strip_text",
+  "app_title",
+  "app_text",
+  "app_link",
+  "app_image",
+  "brands_section",
+  "brands_title",
+  "brand_tiles",
+  "featured_item_group",
+  "featured_count",
+  "new_section",
+  "show_new_arrivals",
+  "new_arrivals_title",
+  "new_arrivals_count",
+  "shop_tab",
+  "company",
+  "price_list",
+  "warehouse",
+  "cb2",
+  "low_stock_threshold",
+  "allow_backorder",
+  "products_per_page",
+  "checkout_tab",
+  "customer_group",
+  "territory",
+  "submit_orders",
+  "delivery_days",
+  "cb3",
+  "shipping_charge",
+  "free_shipping_above",
+  "shipping_account",
+  "pay_section",
+  "enable_cod",
+  "enable_bank_transfer",
+  "bank_details",
+  "footer_tab",
+  "address",
+  "phone",
+  "email",
+  "whatsapp",
+  "cb4",
+  "facebook",
+  "instagram",
+  "tiktok",
+  "map_embed",
+  "copyright",
+  "about_html"
+ ],
+ "fields": [
+  {
+   "fieldname": "branding_tab",
+   "fieldtype": "Tab Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Store Name",
+   "default": "Karachi Brand Studio"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Small Text",
+   "label": "Tagline",
+   "default": "Step Into A Realm Where Dreams Are Stitched Into Reality With Karachi Brand Studio!"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Colour",
+   "default": "#F9A42F"
+  },
+  {
+   "fieldname": "accent_color",
+   "fieldtype": "Color",
+   "label": "Accent Colour (hero button)",
+   "default": "#EF5C25"
+  },
+  {
+   "fieldname": "announcement",
+   "fieldtype": "Data",
+   "label": "Announcement Bar",
+   "description": "Optional strip shown above the header"
+  },
+  {
+   "fieldname": "menu_tab",
+   "fieldtype": "Tab Break",
+   "label": "Menu"
+  },
+  {
+   "fieldname": "menu",
+   "fieldtype": "Table",
+   "label": "Header Menu",
+   "options": "Storefront Menu Item"
+  },
+  {
+   "fieldname": "home_tab",
+   "fieldtype": "Tab Break",
+   "label": "Home Page"
+  },
+  {
+   "fieldname": "hero_slides",
+   "fieldtype": "Table",
+   "label": "Hero Slider",
+   "options": "Storefront Hero Slide"
+  },
+  {
+   "fieldname": "home_banners",
+   "fieldtype": "Table",
+   "label": "Category Banners",
+   "options": "Storefront Home Banner"
+  },
+  {
+   "fieldname": "banner_strip_text",
+   "fieldtype": "Data",
+   "label": "Strip Text Between Banner Rows",
+   "default": "🎉 FLAT 20% OFF on all Formal Unstitched Collections — Limited Time Only!"
+  },
+  {
+   "fieldname": "app_section",
+   "fieldtype": "Section Break",
+   "label": "App Banner"
+  },
+  {
+   "fieldname": "app_strip_text",
+   "fieldtype": "Data",
+   "label": "Strip Text",
+   "default": "🎉 ORDER FROM OUR APP TOO!!"
+  },
+  {
+   "fieldname": "app_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "YOU CAN NOW"
+  },
+  {
+   "fieldname": "app_text",
+   "fieldtype": "Small Text",
+   "label": "Text",
+   "default": "Download our official app and enjoy a faster, easier shopping experience."
+  },
+  {
+   "fieldname": "app_link",
+   "fieldtype": "Data",
+   "label": "Download Link"
+  },
+  {
+   "fieldname": "app_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image"
+  },
+  {
+   "fieldname": "brands_section",
+   "fieldtype": "Section Break",
+   "label": "Best Selling Brands"
+  },
+  {
+   "fieldname": "brands_title",
+   "fieldtype": "Data",
+   "label": "Section Title",
+   "default": "Shop By Our Best Selling Brands"
+  },
+  {
+   "fieldname": "brand_tiles",
+   "fieldtype": "Table",
+   "label": "Brand Tiles (left column)",
+   "options": "Storefront Brand Tile"
+  },
+  {
+   "fieldname": "featured_item_group",
+   "fieldtype": "Link",
+   "label": "Featured Products From",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "featured_count",
+   "fieldtype": "Int",
+   "label": "Number of Featured Products",
+   "default": "3"
+  },
+  {
+   "fieldname": "new_section",
+   "fieldtype": "Section Break",
+   "label": "New Arrivals"
+  },
+  {
+   "fieldname": "show_new_arrivals",
+   "fieldtype": "Check",
+   "label": "Show New Arrivals Grid",
+   "default": "1"
+  },
+  {
+   "fieldname": "new_arrivals_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "default": "New Arrivals"
+  },
+  {
+   "fieldname": "new_arrivals_count",
+   "fieldtype": "Int",
+   "label": "Number of Products",
+   "default": "8"
+  },
+  {
+   "fieldname": "shop_tab",
+   "fieldtype": "Tab Break",
+   "label": "Shop & Stock"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "options": "Price List",
+   "default": "Standard Selling"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Website Stock Warehouse",
+   "options": "Warehouse",
+   "description": "Stock shown on the website comes from this warehouse and its children. Leave blank to use every warehouse of the company."
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "low_stock_threshold",
+   "fieldtype": "Int",
+   "label": "Show 'Only X left' At Or Below",
+   "default": "5"
+  },
+  {
+   "fieldname": "allow_backorder",
+   "fieldtype": "Check",
+   "label": "Allow Orders When Out Of Stock"
+  },
+  {
+   "fieldname": "products_per_page",
+   "fieldtype": "Int",
+   "label": "Products Per Page",
+   "default": "24"
+  },
+  {
+   "fieldname": "checkout_tab",
+   "fieldtype": "Tab Break",
+   "label": "Checkout"
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group For Web Customers",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "submit_orders",
+   "fieldtype": "Check",
+   "label": "Submit Sales Orders Automatically",
+   "default": "1",
+   "description": "Submitted orders reserve stock, so the website stock drops straight away."
+  },
+  {
+   "fieldname": "delivery_days",
+   "fieldtype": "Int",
+   "label": "Delivery Days",
+   "default": "5"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipping_charge",
+   "fieldtype": "Currency",
+   "label": "Delivery Charge"
+  },
+  {
+   "fieldname": "free_shipping_above",
+   "fieldtype": "Currency",
+   "label": "Free Delivery Above"
+  },
+  {
+   "fieldname": "shipping_account",
+   "fieldtype": "Link",
+   "label": "Delivery Charge Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "pay_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Methods"
+  },
+  {
+   "fieldname": "enable_cod",
+   "fieldtype": "Check",
+   "label": "Cash On Delivery",
+   "default": "1"
+  },
+  {
+   "fieldname": "enable_bank_transfer",
+   "fieldtype": "Check",
+   "label": "Bank Transfer",
+   "default": "1"
+  },
+  {
+   "fieldname": "bank_details",
+   "fieldtype": "Text Editor",
+   "label": "Bank Details",
+   "description": "Shown on the Bank Details page and to customers who pick bank transfer"
+  },
+  {
+   "fieldname": "footer_tab",
+   "fieldtype": "Tab Break",
+   "label": "Footer & Contact"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "default": "13-F main boulevard, Gulshan Ravi Lahore, Pakistan"
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "default": "0329 0109999"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "default": "karachibrandstudio@gmail.com"
+  },
+  {
+   "fieldname": "whatsapp",
+   "fieldtype": "Data",
+   "label": "WhatsApp Number",
+   "description": "International format, e.g. 923290109999"
+  },
+  {
+   "fieldname": "cb4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "facebook",
+   "fieldtype": "Data",
+   "label": "Facebook URL"
+  },
+  {
+   "fieldname": "instagram",
+   "fieldtype": "Data",
+   "label": "Instagram URL"
+  },
+  {
+   "fieldname": "tiktok",
+   "fieldtype": "Data",
+   "label": "TikTok URL"
+  },
+  {
+   "fieldname": "map_embed",
+   "fieldtype": "Small Text",
+   "label": "Find Us Map Embed URL",
+   "description": "Google Maps embed URL for the 'Find Us' block"
+  },
+  {
+   "fieldname": "copyright",
+   "fieldtype": "Data",
+   "label": "Copyright Text",
+   "default": "All Rights Reserved @ Karachi Brand Studio"
+  },
+  {
+   "fieldname": "about_html",
+   "fieldtype": "Text Editor",
+   "label": "Our Profile Page Content"
+  }
+ ],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0
+  }
+ ]
+}

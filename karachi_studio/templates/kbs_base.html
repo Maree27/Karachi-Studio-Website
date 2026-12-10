@@ -1,0 +1,24 @@
+{%- extends "templates/base.html" -%}
+
+{%- block head_include -%}
+{{ super() }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+{%- if kbs and kbs.settings -%}
+<style>
+:root {
+	--kbs-primary: {{ kbs.settings.primary_color or "#F9A42F" }};
+	--kbs-accent: {{ kbs.settings.accent_color or "#EF5C25" }};
+}
+</style>
+{%- endif -%}
+{%- endblock -%}
+
+{%- block navbar -%}
+{% include "karachi_studio/templates/includes/kbs_header.html" %}
+{%- endblock -%}
+
+{%- block footer -%}
+{% include "karachi_studio/templates/includes/kbs_footer.html" %}
+{%- endblock -%}

@@ -1,0 +1,44 @@
+{% from "karachi_studio/templates/includes/kbs_product_card.html" import product_grid, category_tile %}
+<div class="kbs-container kbs-listing">
+	<nav class="kbs-breadcrumbs" aria-label="Breadcrumb">
+		<a href="/">Home</a>
+		{%- for c in crumbs -%}<span class="sep">/</span>{% if loop.last %}<strong>{{ c.name }}</strong>{% else %}<a href="{{ c.url }}">{{ c.name }}</a>{% endif %}{%- endfor -%}
+	</nav>
+	{%- if heading -%}<h1 class="kbs-listing-title">{{ heading }}</h1>{%- endif -%}
+
+	{%- if subcats -%}
+	<div class="kbs-subcats">
+		{%- for sc in subcats -%}{{ category_tile(sc.cat, sc.image, sc.count) }}{%- endfor -%}
+	</div>
+	{%- endif -%}
+
+	<div class="kbs-toolbar">
+		<span class="kbs-result-count">{% if total %}Showing {{ start + 1 }}–{{ start + products|length }} of {{ total }} result{{ "" if total == 1 else "s" }}{% else %}No products found{% endif %}</span>
+		<form class="kbs-sort" method="get">
+			{%- if q -%}<input type="hidden" name="q" value="{{ q }}">{%- endif -%}
+			<label class="kbs-instock"><input type="checkbox" name="stock" value="1" {% if in_stock_only %}checked{% endif %} onchange="this.form.submit()"> In stock only</label>
+			<select name="sort" onchange="this.form.submit()" aria-label="Sort products">
+				{%- for v, l in [("latest", "Sort by latest"), ("price", "Sort by price: low to high"), ("price-desc", "Sort by price: high to low"), ("name", "Sort by name")] -%}
+				<option value="{{ v }}" {% if sort == v %}selected{% endif %}>{{ l }}</option>
+				{%- endfor -%}
+			</select>
+		</form>
+	</div>
+
+	{%- if products -%}
+	{{ product_grid(products, 4) }}
+	{%- elif not subcats -%}
+	<div class="kbs-empty">
+		<p>No products were found matching your selection.</p>
+		<a class="kbs-btn" href="/shop">Return to shop</a>
+	</div>
+	{%- endif -%}
+
+	{%- if pages > 1 -%}
+	<nav class="kbs-pagination" aria-label="Pages">
+		{%- for n in range(1, pages + 1) -%}
+		{%- if n == page -%}<span class="current">{{ n }}</span>{%- else -%}<a href="?page={{ n }}&sort={{ sort }}{% if q %}&q={{ q | urlencode }}{% endif %}{% if in_stock_only %}&stock=1{% endif %}">{{ n }}</a>{%- endif -%}
+		{%- endfor -%}
+	</nav>
+	{%- endif -%}
+</div>

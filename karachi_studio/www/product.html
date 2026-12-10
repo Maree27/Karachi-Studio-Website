@@ -1,0 +1,121 @@
+{% extends "templates/web.html" %}
+{% from "karachi_studio/templates/includes/kbs_product_card.html" import product_grid %}
+
+{% block page_content %}
+<div class="kbs-container kbs-product" data-kbs-product>
+	<div class="kbs-product-top">
+		<div class="kbs-gallery" data-kbs-gallery>
+			<div class="kbs-gallery-main">
+				{%- if p.discount -%}<span class="kbs-sale-badge kbs-sale-badge-lg">-{{ p.discount }}%</span>{%- endif -%}
+				{%- for img in p.gallery -%}
+				<img class="kbs-gallery-img{% if loop.first %} is-active{% endif %}" src="{{ img }}" alt="{{ p.name }}" data-index="{{ loop.index0 }}" {% if not loop.first %}loading="lazy"{% endif %}>
+				{%- else -%}
+				<span class="kbs-card-noimg"></span>
+				{%- endfor -%}
+				{%- if p.gallery|length > 1 -%}
+				<button class="kbs-gallery-nav prev" type="button" aria-label="Previous image" data-kbs-gprev>&#8249;</button>
+				<button class="kbs-gallery-nav next" type="button" aria-label="Next image" data-kbs-gnext>&#8250;</button>
+				{%- endif -%}
+			</div>
+			{%- if p.gallery|length > 1 -%}
+			<div class="kbs-thumbs">
+				{%- for img in p.gallery -%}
+				<button type="button" class="kbs-thumb{% if loop.first %} is-active{% endif %}" data-kbs-thumb="{{ loop.index0 }}" aria-label="Image {{ loop.index }}"><img src="{{ img }}" alt="" loading="lazy"></button>
+				{%- endfor -%}
+			</div>
+			{%- endif -%}
+		</div>
+
+		<div class="kbs-summary">
+			<nav class="kbs-breadcrumbs" aria-label="Breadcrumb">
+				<a href="/">Home</a>
+				{%- for c in crumbs -%}<span class="sep">/</span><a href="{{ c.url }}">{{ c.name }}</a>{%- endfor -%}
+				<span class="sep">/</span><strong>{{ p.name }}</strong>
+			</nav>
+			<h1 class="kbs-product-title">{{ p.name }}</h1>
+			<div class="kbs-price kbs-price-lg" data-kbs-price>
+				{%- if p.regular_price and p.regular_price > p.price -%}<del>{{ money(p.regular_price) }}</del>{%- endif -%}
+				<ins>{{ money(p.price) }}{% if p.max_price and p.max_price > p.price %} – {{ money(p.max_price) }}{% endif %}</ins>
+			</div>
+			{%- if p.short_description and p.short_description|striptags|trim -%}
+			<div class="kbs-short-desc">{{ p.short_description }}</div>
+			{%- endif -%}
+
+			<form class="kbs-buy" data-kbs-buy onsubmit="return false">
+				{%- for a in p.attributes -%}
+				<div class="kbs-attr" data-attr="{{ a.name }}">
+					<span class="kbs-attr-label">{{ a.label }}:</span>
+					<div class="kbs-swatches">
+						{%- for v in a["values"] -%}
+						{%- if v.color -%}
+						<button type="button" class="kbs-swatch kbs-swatch-color" data-value="{{ v.value }}" title="{{ v.value }}" aria-label="{{ v.value }}" style="background:{{ v.color }}"></button>
+						{%- else -%}
+						<button type="button" class="kbs-swatch kbs-swatch-text" data-value="{{ v.value }}" title="{{ v.value }}">{{ v.value }}</button>
+						{%- endif -%}
+						{%- endfor -%}
+					</div>
+					<span class="kbs-attr-selected" data-selected></span>
+				</div>
+				{%- endfor -%}
+				{%- if p.attributes -%}<a href="#" class="kbs-clear" data-kbs-clear hidden>Clear</a>{%- endif -%}
+
+				<div class="kbs-stock-line" data-kbs-stock>
+					{%- if not p.has_variants or not p.stock.in_stock -%}
+					<span class="kbs-stock {{ 'in' if p.stock.in_stock else 'out' }}{% if p.stock.low %} low{% endif %}">{{ p.stock.label }}</span>
+					{%- endif -%}
+				</div>
+
+				<div class="kbs-buy-row">
+					<div class="kbs-qty">
+						<button type="button" data-kbs-qty="-1" aria-label="Decrease quantity">-</button>
+						<input type="number" min="1" value="1" name="qty" aria-label="Quantity">
+						<button type="button" data-kbs-qty="1" aria-label="Increase quantity">+</button>
+					</div>
+					<button type="submit" class="kbs-btn kbs-btn-lg" data-kbs-add-product {% if not p.stock.in_stock %}disabled{% endif %}>Add to cart</button>
+				</div>
+				<p class="kbs-buy-msg" data-kbs-buy-msg></p>
+			</form>
+			<div class="kbs-product-links">
+				<button type="button" class="kbs-link-btn" data-kbs-wish="{{ p.item_code }}" data-name="{{ p.name }}" data-url="{{ p.url }}" data-image="{{ p.image or '' }}" data-price="{{ p.price }}">
+					<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+					<span>Add to wishlist</span>
+				</button>
+			</div>
+			<div class="kbs-meta">
+				<div><b>SKU:</b> <span data-kbs-sku>{{ p.item_code }}</span></div>
+				{%- if category_links -%}<div><b>Category:</b> {% for c in category_links %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</div>{%- endif -%}
+				{%- if p.brand -%}<div><b>Brand:</b> {{ p.brand }}</div>{%- endif -%}
+				{%- if kbs and kbs.settings and (kbs.settings.facebook or kbs.settings.instagram) -%}
+				<div class="kbs-follow"><b>Follow:</b>
+					{%- if kbs.settings.facebook %} <a href="{{ kbs.settings.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif -%}
+					{%- if kbs.settings.instagram %} <a href="{{ kbs.settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif -%}
+				</div>
+				{%- endif -%}
+			</div>
+		</div>
+	</div>
+
+	<div class="kbs-tabs" data-kbs-tabs>
+		<div class="kbs-tab-heads" role="tablist">
+			<button type="button" class="is-active" data-tab="desc" role="tab">Description</button>
+			{%- if p.attributes -%}<button type="button" data-tab="info" role="tab">Additional information</button>{%- endif -%}
+		</div>
+		<div class="kbs-tab-body is-active kbs-richtext" data-tab-body="desc">{{ p.description or "" }}</div>
+		{%- if p.attributes -%}
+		<div class="kbs-tab-body" data-tab-body="info">
+			<table class="kbs-info-table">
+				{%- for a in p.attributes -%}<tr><th>{{ a.label }}</th><td>{{ a["values"] | map(attribute="value") | join(", ") }}</td></tr>{%- endfor -%}
+			</table>
+		</div>
+		{%- endif -%}
+	</div>
+
+	{%- if related -%}
+	<section class="kbs-related">
+		<h2 class="kbs-section-title kbs-section-title-sm">Related products</h2>
+		{{ product_grid(related, 4) }}
+	</section>
+	{%- endif -%}
+</div>
+<script type="application/json" id="kbs-product-data">{{ product_json }}</script>
+{% endblock %}

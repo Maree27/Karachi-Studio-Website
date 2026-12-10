@@ -1,0 +1,75 @@
+{%- set s = kbs.settings if kbs else None -%}
+{%- if s and s.announcement -%}
+<div class="kbs-announcement">{{ s.announcement }}</div>
+{%- endif -%}
+<header class="kbs-header" id="kbs-header">
+	<div class="kbs-header-inner">
+		<button class="kbs-burger" type="button" aria-label="Open menu" data-kbs-toggle="menu">
+			<span></span><span></span><span></span>
+		</button>
+		<a class="kbs-logo" href="/">
+			{%- if s and s.logo -%}
+			<img src="{{ s.logo }}" alt="{{ s.site_name or 'Karachi Brand Studio' }}">
+			{%- else -%}
+			<span class="kbs-logo-text">{{ (s.site_name if s else None) or "Karachi Brand Studio" }}</span>
+			{%- endif -%}
+		</a>
+		<nav class="kbs-nav" id="kbs-nav" aria-label="Main">
+			<button class="kbs-nav-close" type="button" aria-label="Close menu" data-kbs-toggle="menu">&times;</button>
+			<form class="kbs-nav-search" action="/shop" method="get">
+				<input type="search" name="q" placeholder="Search for products" aria-label="Search">
+			</form>
+			{%- for r in [1, 2] -%}
+			<ul class="kbs-menu kbs-menu-row-{{ r }}">
+				{%- for m in (kbs.menu if kbs else []) if m.row == r -%}
+				<li class="kbs-menu-item{% if m.children %} has-children{% endif %}{% if path and m.link.strip('/') == path %} active{% endif %}">
+					<a href="{{ m.link }}">{{ m.label }}{% if m.children %}<svg class="kbs-caret" viewBox="0 0 10 6" width="8" height="5"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>{% endif %}</a>
+					{%- if m.children -%}
+					<ul class="kbs-submenu">
+						{%- for c in m.children -%}
+						<li><a href="{{ c.link }}">{{ c.label }}</a></li>
+						{%- endfor -%}
+					</ul>
+					{%- endif -%}
+				</li>
+				{%- endfor -%}
+			</ul>
+			{%- endfor -%}
+		</nav>
+		<div class="kbs-header-tools">
+			<button class="kbs-icon-btn kbs-search-toggle" type="button" aria-label="Search" data-kbs-toggle="search">
+				<svg viewBox="0 0 24 24" width="21" height="21"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+			</button>
+			<a class="kbs-icon-btn" href="/wishlist" aria-label="Wishlist">
+				<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+				<span class="kbs-badge" data-kbs-wishlist-count hidden>0</span>
+			</a>
+			<a class="kbs-cart-link" href="/cart" aria-label="Cart">
+				<span class="kbs-icon-btn">
+					<svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.5 3.5h2.6l2.3 11.2h11.2l2-8H6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9.3" cy="19.3" r="1.4" fill="currentColor"/><circle cx="17.3" cy="19.3" r="1.4" fill="currentColor"/></svg>
+					<span class="kbs-badge kbs-badge-cart" data-kbs-cart-count>0</span>
+				</span>
+				<span class="kbs-cart-total" data-kbs-cart-total>Rs0.00</span>
+			</a>
+		</div>
+	</div>
+	<div class="kbs-search-panel" id="kbs-search-panel" hidden>
+		<form action="/shop" method="get" class="kbs-search-form">
+			<input type="search" name="q" placeholder="Search for products" autocomplete="off" data-kbs-live-search aria-label="Search for products">
+			<button type="submit" class="kbs-btn">Search</button>
+		</form>
+		<div class="kbs-search-results" data-kbs-search-results></div>
+	</div>
+</header>
+<div class="kbs-overlay" data-kbs-toggle="menu"></div>
+{%- if s and (s.facebook or s.instagram) -%}
+<div class="kbs-social-sticky">
+	{%- if s.facebook -%}<a class="fb" href="{{ s.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a>{%- endif -%}
+	{%- if s.instagram -%}<a class="ig" href="{{ s.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>{%- endif -%}
+</div>
+{%- endif -%}
+{%- if s and s.whatsapp -%}
+<a class="kbs-whatsapp" href="https://wa.me/{{ s.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+	<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+{%- endif -%}

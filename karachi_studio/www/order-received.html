@@ -1,0 +1,29 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="kbs-container kbs-order-received" data-kbs-order-done>
+	<div class="kbs-steps"><span>Shopping cart</span><span class="arrow">→</span><span>Checkout</span><span class="arrow">→</span><span class="is-active">Order complete</span></div>
+	<p class="kbs-thanks">Thank you. Your order has been received.</p>
+	<ul class="kbs-order-overview">
+		<li>Order number:<strong>{{ so.name }}</strong></li>
+		<li>Date:<strong>{{ order_date }}</strong></li>
+		<li>Total:<strong>{{ money(so.grand_total) }}</strong></li>
+		<li>Payment method:<strong>{{ so.kbs_payment_method or "Cash on Delivery" }}</strong></li>
+	</ul>
+	{%- if bank_details -%}
+	<section class="kbs-bank-box"><h2>Our bank details</h2><div class="kbs-richtext">{{ bank_details }}</div><p>Please use <b>{{ so.name }}</b> as the payment reference.</p></section>
+	{%- endif -%}
+	<h2>Order details</h2>
+	<table class="kbs-review-table">
+		<thead><tr><th>Product</th><th>Total</th></tr></thead>
+		<tbody>
+			{%- for it in so.items -%}<tr><td>{{ it.item_name }} <strong>× {{ it.qty | int }}</strong></td><td>{{ money(it.amount) }}</td></tr>{%- endfor -%}
+		</tbody>
+		<tfoot>
+			<tr><th>Subtotal</th><td>{{ money(so.net_total) }}</td></tr>
+			{%- for t in so.taxes -%}<tr><th>{{ t.description }}</th><td>{{ money(t.tax_amount) }}</td></tr>{%- endfor -%}
+			<tr class="total"><th>Total</th><td>{{ money(so.grand_total) }}</td></tr>
+		</tfoot>
+	</table>
+	<p><a class="kbs-btn" href="/shop">Continue shopping</a></p>
+</div>
+{% endblock %}

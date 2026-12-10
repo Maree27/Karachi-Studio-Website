@@ -1,0 +1,29 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="kbs-container kbs-cart" data-kbs-cart-page>
+	<div class="kbs-steps"><span class="is-active">Shopping cart</span><span class="arrow">→</span><span>Checkout</span><span class="arrow">→</span><span>Order complete</span></div>
+	<div class="kbs-cart-loading" data-kbs-loading>Loading your cart…</div>
+	<div class="kbs-cart-empty" data-kbs-empty hidden>
+		<p>Your cart is currently empty.</p>
+		<a class="kbs-btn" href="/shop">Return to shop</a>
+	</div>
+	<div class="kbs-cart-layout" data-kbs-full hidden>
+		<div class="kbs-cart-lines">
+			<table class="kbs-cart-table">
+				<thead><tr><th></th><th></th><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+				<tbody data-kbs-lines></tbody>
+			</table>
+		</div>
+		<aside class="kbs-cart-totals">
+			<h2>Cart totals</h2>
+			<table>
+				<tr><th>Subtotal</th><td data-kbs-subtotal></td></tr>
+				<tr><th>Delivery</th><td data-kbs-shipping></td></tr>
+				<tr class="total"><th>Total</th><td data-kbs-total></td></tr>
+			</table>
+			<a class="kbs-btn kbs-btn-block kbs-btn-lg" href="/checkout" data-kbs-to-checkout>Proceed to checkout</a>
+			<p class="kbs-warn" data-kbs-stock-warn hidden></p>
+		</aside>
+	</div>
+</div>
+{% endblock %}

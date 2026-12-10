@@ -1,0 +1,51 @@
+{%- macro product_card(p) -%}
+<div class="kbs-card{% if not p.stock.in_stock %} is-sold-out{% endif %}" data-item="{{ p.item_code }}">
+	<a class="kbs-card-media" href="{{ p.url }}">
+		{%- if p.discount -%}<span class="kbs-sale-badge">-{{ p.discount }}%</span>{%- endif -%}
+		{%- if not p.stock.in_stock -%}<span class="kbs-soldout-badge">Sold out</span>{%- endif -%}
+		{%- if p.image -%}
+		<img class="kbs-card-img" src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+		{%- if p.hover_image -%}<img class="kbs-card-img-hover" src="{{ p.hover_image }}" alt="" loading="lazy">{%- endif -%}
+		{%- else -%}
+		<span class="kbs-card-noimg"></span>
+		{%- endif -%}
+	</a>
+	<button class="kbs-wish-btn" type="button" aria-label="Add to wishlist" data-kbs-wish="{{ p.item_code }}" data-name="{{ p.name }}" data-url="{{ p.url }}" data-image="{{ p.image or '' }}" data-price="{{ p.price }}">
+		<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+	</button>
+	<div class="kbs-card-body">
+		<h3 class="kbs-card-title"><a href="{{ p.url }}">{{ p.name }}</a></h3>
+		{%- if p.category_links -%}<div class="kbs-card-cats">{{ p.category_links }}</div>{%- endif -%}
+		<div class="kbs-price">
+			{%- if p.regular_price and p.regular_price > p.price -%}<del>{{ money(p.regular_price) }}</del>{%- endif -%}
+			<ins>{{ money(p.price) }}{% if p.max_price and p.max_price > p.price %} – {{ money(p.max_price) }}{% endif %}</ins>
+		</div>
+		{%- if p.stock.low -%}<div class="kbs-stock-note low">{{ p.stock.label }}</div>{%- endif -%}
+		<div class="kbs-card-action">
+			{%- if not p.stock.in_stock -%}
+			<a class="kbs-btn kbs-btn-sm kbs-btn-muted" href="{{ p.url }}">Read more</a>
+			{%- elif p.has_variants -%}
+			<a class="kbs-btn kbs-btn-sm" href="{{ p.url }}">Select options</a>
+			{%- else -%}
+			<button class="kbs-btn kbs-btn-sm" type="button" data-kbs-add="{{ p.item_code }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-image="{{ p.image or '' }}" data-url="{{ p.url }}" data-max="{{ p.stock.qty or 0 }}">Add to cart</button>
+			{%- endif -%}
+		</div>
+	</div>
+</div>
+{%- endmacro -%}
+
+{%- macro product_grid(products, cols=4) -%}
+<div class="kbs-grid kbs-grid-{{ cols }}">
+	{%- for p in products -%}{{ product_card(p) }}{%- endfor -%}
+</div>
+{%- endmacro -%}
+
+{%- macro category_tile(c, image, count=None, label=None) -%}
+<a class="kbs-cat-tile" href="{{ c.url }}">
+	{%- if image -%}<img src="{{ image }}" alt="{{ label or c.name }}" loading="lazy">{%- else -%}<span class="kbs-cat-noimg"></span>{%- endif -%}
+	<span class="kbs-cat-caption">
+		<span class="kbs-cat-name">{{ label or c.name }}</span>
+		{%- if count is not none -%}<span class="kbs-cat-count">{{ count }} product{{ "" if count == 1 else "s" }}</span>{%- endif -%}
+	</span>
+</a>
+{%- endmacro -%}

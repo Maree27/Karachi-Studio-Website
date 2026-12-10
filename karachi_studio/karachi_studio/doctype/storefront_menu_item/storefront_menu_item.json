@@ -1,0 +1,58 @@
+{
+ "actions": [],
+ "creation": "2026-12-10 12:00:00.000000",
+ "modified": "2026-12-10 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "Storefront Menu Item",
+ "module": "Karachi Studio",
+ "engine": "InnoDB",
+ "custom": 0,
+ "issingle": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "label",
+  "link",
+  "parent_label",
+  "row"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "link",
+   "fieldtype": "Data",
+   "label": "Link",
+   "in_list_view": 1,
+   "description": "e.g. /product-category/women or /bank-details"
+  },
+  {
+   "fieldname": "parent_label",
+   "fieldtype": "Data",
+   "label": "Parent Menu",
+   "in_list_view": 1,
+   "description": "Label of the top menu item this goes under. Leave blank for a top-level item."
+  },
+  {
+   "fieldname": "row",
+   "fieldtype": "Select",
+   "label": "Header Row",
+   "options": "1\n2",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "permissions": []
+}

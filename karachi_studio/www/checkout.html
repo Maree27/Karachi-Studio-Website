@@ -1,0 +1,55 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="kbs-container kbs-checkout" data-kbs-checkout>
+	<div class="kbs-steps"><a href="/cart">Shopping cart</a><span class="arrow">→</span><span class="is-active">Checkout</span><span class="arrow">→</span><span>Order complete</span></div>
+	<div class="kbs-cart-empty" data-kbs-empty hidden>
+		<p>Your cart is currently empty.</p>
+		<a class="kbs-btn" href="/shop">Return to shop</a>
+	</div>
+	<form class="kbs-checkout-layout" data-kbs-checkout-form novalidate hidden>
+		<div class="kbs-billing">
+			<h2>Billing &amp; shipping details</h2>
+			<div class="kbs-field"><label for="kbs-name">Full name <abbr>*</abbr></label><input id="kbs-name" name="full_name" required autocomplete="name"></div>
+			<div class="kbs-field-row">
+				<div class="kbs-field"><label for="kbs-phone">Phone <abbr>*</abbr></label><input id="kbs-phone" name="phone" type="tel" required autocomplete="tel" placeholder="03XX XXXXXXX"></div>
+				<div class="kbs-field"><label for="kbs-email">Email address <span class="opt">(optional)</span></label><input id="kbs-email" name="email" type="email" autocomplete="email"></div>
+			</div>
+			<div class="kbs-field"><label for="kbs-address">Street address <abbr>*</abbr></label><input id="kbs-address" name="address" required autocomplete="street-address" placeholder="House number and street name"></div>
+			<div class="kbs-field-row">
+				<div class="kbs-field"><label for="kbs-city">Town / City <abbr>*</abbr></label><input id="kbs-city" name="city" required autocomplete="address-level2"></div>
+				<div class="kbs-field"><label for="kbs-state">Province</label>
+					<select id="kbs-state" name="state">
+						<option value="">Select an option…</option>
+						{%- for st in ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Islamabad Capital Territory", "Gilgit-Baltistan", "Azad Kashmir"] -%}<option>{{ st }}</option>{%- endfor -%}
+					</select>
+				</div>
+			</div>
+			<div class="kbs-field"><label for="kbs-notes">Order notes <span class="opt">(optional)</span></label><textarea id="kbs-notes" name="notes" rows="3" placeholder="Notes about your order, e.g. special notes for delivery."></textarea></div>
+		</div>
+		<aside class="kbs-review">
+			<h2>Your order</h2>
+			<table class="kbs-review-table">
+				<thead><tr><th>Product</th><th>Subtotal</th></tr></thead>
+				<tbody data-kbs-review-lines></tbody>
+				<tfoot>
+					<tr><th>Subtotal</th><td data-kbs-subtotal></td></tr>
+					<tr><th>Delivery</th><td data-kbs-shipping></td></tr>
+					<tr class="total"><th>Total</th><td data-kbs-total></td></tr>
+				</tfoot>
+			</table>
+			<div class="kbs-payments">
+				{%- if enable_cod -%}
+				<label class="kbs-pay"><input type="radio" name="payment_method" value="Cash on Delivery" checked> Cash on delivery
+					<span class="kbs-pay-desc">Pay with cash upon delivery.</span></label>
+				{%- endif -%}
+				{%- if enable_bank_transfer -%}
+				<label class="kbs-pay"><input type="radio" name="payment_method" value="Bank Transfer" {% if not enable_cod %}checked{% endif %}> Direct bank transfer
+					<span class="kbs-pay-desc">Make your payment directly into our bank account. Please use your order number as the payment reference. Your order will be shipped once the funds have cleared.</span></label>
+				{%- endif -%}
+			</div>
+			<p class="kbs-error" data-kbs-error hidden></p>
+			<button class="kbs-btn kbs-btn-block kbs-btn-lg" type="submit" data-kbs-place>Place order</button>
+		</aside>
+	</form>
+</div>
+{% endblock %}
