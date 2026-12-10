@@ -399,3 +399,19 @@ def set_item_slug(doc, method=None):
 def set_item_group_slug(doc, method=None):
 	if not doc.get("kbs_slug"):
 		doc.kbs_slug = slugify(doc.item_group_name or doc.name)
+
+
+_ASSET_VERSIONS = {}
+
+
+def asset_url(path):
+	"""/assets/karachi_studio/<path>?v=<file mtime>, so browsers fetch changed files right away."""
+	import os
+
+	if path not in _ASSET_VERSIONS:
+		full = os.path.join(os.path.dirname(__file__), "public", path)
+		try:
+			_ASSET_VERSIONS[path] = str(int(os.path.getmtime(full)))
+		except OSError:
+			_ASSET_VERSIONS[path] = "1"
+	return f"/assets/karachi_studio/{path}?v={_ASSET_VERSIONS[path]}"

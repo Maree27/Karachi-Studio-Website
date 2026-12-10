@@ -12,8 +12,8 @@ home_page = "home"
 # every website page (shop pages, Web Pages, login, contact) gets the store header/footer
 base_template = "karachi_studio/templates/kbs_base.html"
 
-web_include_css = ["/assets/karachi_studio/css/kbs.css"]
-web_include_js = ["/assets/karachi_studio/js/kbs.js"]
+# kbs.css / kbs.js are linked from kbs_base.html with a version stamp (see shop.asset_url),
+# because Frappe serves /assets with a one-year cache.
 
 website_route_rules = [
 	{"from_route": "/product-category/<path:category_path>", "to_route": "product-category"},
@@ -45,4 +45,4 @@ doc_events = {
 	"Storefront Settings": {"on_update": "karachi_studio.shop.clear_shop_cache"},
 }
 
-jinja = {"methods": ["karachi_studio.shop.money"]}
+jinja = {"methods": ["karachi_studio.shop.money", "karachi_studio.shop.asset_url"]}
